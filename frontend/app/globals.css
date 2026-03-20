@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: #f3f6f8;
+    --surface-1: #ffffff;
+    --surface-2: #f1f5f9;
+    --surface-3: #dbe3ea;
+    --text-1: #0f172a;
+    --text-2: #334155;
+    --text-3: #64748b;
+    --border: #d2dbe5;
+    --brand: #0f766e;
+    --brand-strong: #115e59;
+    --brand-soft: #d9f3f0;
+    --brand-foreground: #ecfeff;
+    --danger: #dc2626;
+    --danger-strong: #b91c1c;
+    --ring: #0f766e;
+}
+
+.dark {
+    --background: #0b1117;
+    --surface-1: #111a23;
+    --surface-2: #1a2430;
+    --surface-3: #2a3644;
+    --text-1: #e6edf3;
+    --text-2: #b6c2cf;
+    --text-3: #8997a5;
+    --border: #2f3d4d;
+    --brand: #2dd4bf;
+    --brand-strong: #14b8a6;
+    --brand-soft: #113b3a;
+    --brand-foreground: #072b2b;
+    --danger: #ef4444;
+    --danger-strong: #dc2626;
+    --ring: #2dd4bf;
+}
+
+* {
+    border-color: var(--border);
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(15, 118, 110, 0.14), transparent 38%),
+        radial-gradient(circle at 92% 5%, rgba(56, 189, 248, 0.12), transparent 34%),
+        var(--background);
+    color: var(--text-1);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-space-grotesk), ui-sans-serif, system-ui;
+}
+
+@layer utilities {
+    .shadow-card {
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .shadow-soft {
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .animate-fade-in-up {
+        animation: fade-in-up 0.35s ease-out both;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
